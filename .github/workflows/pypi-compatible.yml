@@ -30,4 +30,4 @@ jobs:
         python setup.py sdist bdist_wheel
     - name: Check
       run: |
-        twine check dist/*
+        twine check --strict dist/*
