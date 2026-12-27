@@ -186,15 +186,24 @@ You can use the ``tasks3 delete <task_id>`` command to delete a task.
 Shell Integration
 =================
 
-tasks3 supports shell integration for bash, zsh, and fish; tasks3 will automatically
-run ``tasks3 show -o oneline`` when you ``cd`` into a directory to show
-the tasks in that directory.
+Shell integration runs ``tasks3 show -o oneline`` when you change directories
+so you can see the open tasks in your new directory.
 
-You can setup shell integration by adding the following command to your ``.rc`` file.
+For bash, zsh, or fish, add the following command to your shell's startup file.
 
 .. code-block:: shell
 
         eval "$(tasks3 shell $(basename $SHELL))"
+
+For PowerShell, run the following command in your session or add it to
+``$PROFILE`` after any prompt customization.
+
+.. code-block:: powershell
+
+        Invoke-Expression (tasks3 shell powershell | Out-String)
+
+PowerShell shows tasks at the next prompt after you change directories with
+``cd``, ``Set-Location``, ``Push-Location``, or ``Pop-Location``.
 
 .. note:: Pull requests to support additional shells are greatly appreciated.
         Please see Contributing_ page for information on how to contribute.

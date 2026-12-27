@@ -2,6 +2,11 @@
 History
 =======
 
+Unreleased
+----------
+
+* Added shell integration for PowerShell.
+
 0.9.1: (2025-01-20)
 -------------------
 

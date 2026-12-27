@@ -363,7 +363,7 @@ def add(
 
 @main.command()
 @click.pass_context
-@click.argument("shell", type=click.Choice(["bash", "zsh", "fish"]))
+@click.argument("shell", type=click.Choice(["bash", "zsh", "fish", "powershell"]))
 def shell(ctx: click.core.Context, shell: str):
     """
     Integrate with your shell
@@ -372,6 +372,8 @@ def shell(ctx: click.core.Context, shell: str):
     Evaluate the script to setup the integration.
 
         Ex. eval "$(tasks3 shell zsh)"
+
+        PowerShell: Invoke-Expression (tasks3 shell powershell | Out-String)
     """
     if shell == "bash":
         click.echo("function _chpwd_tasks3() { tasks3 show -o oneline; }")
@@ -382,6 +384,29 @@ def shell(ctx: click.core.Context, shell: str):
     elif shell == "fish":
         click.echo("function _chpwd_tasks3; tasks3 show -o oneline; end")
         click.echo("function cd; builtin cd $argv; _chpwd_tasks3; end")
+    elif shell == "powershell":
+        click.echo(_powershell_script())
+
+
+def _powershell_script() -> str:
+    """Check for directory changes at the prompt without replacing Set-Location."""
+    return """\
+if (-not (Test-Path Variable:global:__tasks3Prompt)) {
+    $global:__tasks3Prompt = $function:prompt
+    $global:__tasks3Path = $PWD.Path
+    function global:prompt {
+        $text = & $global:__tasks3Prompt
+        if ($PWD.Path -cne $global:__tasks3Path) {
+            $global:__tasks3Path = $PWD.Path
+            if ($PWD.Provider.Name -eq 'FileSystem') {
+                $exitCode = $global:LASTEXITCODE
+                try { tasks3 show -o oneline | Out-Host }
+                finally { $global:LASTEXITCODE = $exitCode }
+            }
+        }
+        $text
+    }
+}"""
 
 
 @main.group()
