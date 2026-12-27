@@ -29,6 +29,8 @@ and you can easily retrieve tasks under a directory.
 
 * Free software: GNU General Public License v3
 * Documentation: https://tasks3.readthedocs.io.
+* Ask questions and share ideas in
+  `GitHub Discussions <https://github.com/hXtreme/tasks3/discussions>`_.
 
 
 Features

@@ -45,7 +45,9 @@ articles, and such.
 Submit Feedback
 ~~~~~~~~~~~~~~~
 
-The best way to send feedback is to file an issue at https://git.parekh.page/tasks3/issues.
+Use `GitHub Discussions <https://github.com/hXtreme/tasks3/discussions>`_
+to ask questions, share feedback, or suggest features. For a reproducible
+bug, see `Report Bugs`_.
 
 If you are proposing a feature:
 
